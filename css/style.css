@@ -373,9 +373,9 @@ button.button {
   align-items: center;
   min-height: 480px;
   /* 画像が無い場合も淡い水色の背景で成立するようにする */
+  /* 変更後（url の行を削除） */
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.2) 100%),
-    url("../img/hero.jpg") center / cover no-repeat,
     var(--color-primary-light);
 }
 
