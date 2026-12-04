@@ -1,6 +1,6 @@
-# ダミー歯科クリニック 企業紹介ページ
+# ダミー歯科クリニック 企業紹介ページ（Week 2：動きのあるコーポレートUI）
 
-架空の歯科クリニックの紹介ページ（1ページ）。HTML5 + CSS のみで、JavaScript は使っていません。
+架空の歯科クリニックの紹介ページ（1ページ）。Week 1 の HTML + CSS のページに、Vanilla JS（素の JavaScript）で動きを追加しました。jQuery などのライブラリは使っていません。
 
 ## ファイル構成
 
@@ -9,10 +9,30 @@
 ├── index.html
 ├── css/
 │   └── style.css
+├── js/
+│   └── main.js       ← Week 2 で追加（index.html の </body> 直前で読み込み）
 ├── img/
 │   └── favicon.svg   ← ダミーのファビコン（同梱）※写真は下記を配置
 └── README.md
 ```
+
+## Week 2 で追加した動き
+
+| # | 動き | 内容 | 主な実装 |
+|---|---|---|---|
+| 1 | スムーススクロール | ナビ・ロゴ・ヒーローのボタンで該当セクションへ移動。固定ヘッダーの高さ分を補正 | `scrollToElement()` |
+| 2 | ハンバーガーメニュー | SP（〜767px）でアイコンをクリックすると開閉し、「×」に変わる。項目クリック・Esc キーで閉じる | `.is-open` の付け外し |
+| 3 | アコーディオン FAQ | 「よくある質問」セクションを新規追加。質問をクリックで開閉し、＋／− を切り替え | `.faq__item.is-open` |
+| 4 | トップへ戻るボタン | 400px 以上スクロールで右下に出現し、クリックで最上部へ | `.back-to-top.is-visible` |
+| 5 | フォームバリデーション | お名前・メール・お問い合わせ内容の必須チェック（空白のみも NG）、メール形式チェック（正規表現）、赤枠＋赤字メッセージ | `validators` / `validateField()` |
+| + | ヘッダーの変化 | スクロールするとヘッダーの背景が不透明になり、影が付く | `.header.is-scrolled` |
+| + | フェードイン | 各セクションがスクロールでふわっと表示される | `IntersectionObserver` |
+| + | リアルタイムバリデーション | 入力欄から離れたとき（blur）にチェック。エラー中の欄は入力するたびに再チェック | `blur` / `input` イベント |
+| + | 送信前の確認 | 入力 → 確認 → 完了の 3 ステップ。確認画面から「修正する」で戻れる | `showStep()` |
+
+- フォームの実際の送信は行いません（サーバー側での受け取りは Week 3、メール送信は Week 8 で実装予定）。
+- 「視差効果を減らす」設定（`prefers-reduced-motion`）が有効な環境では、スクロールやアニメーションの動きを省略します。
+- JS が読み込めない環境でも内容が見えるよう、フェードイン用に隠すのは `<html>` に `.is-js` が付いたときだけにしています。
 
 ## 必要な画像
 
@@ -25,29 +45,12 @@
 
 - カード画像は `object-fit: cover` で 4:3 にトリミング表示されるので、比率が違っても崩れません。
 - 画像が無いときは、ヒーローもカードも淡い水色の背景で表示されます。
-- ファイル名やパスを変える場合は、`index.html` の `src` と `css/style.css` の `.hero` の `url()` を合わせて変更してください。
-
-### 仮画像（placehold.co）を使う場合
-
-`index.html` の `src` を次のように書き換えれば確認できます。
-
-```
-https://placehold.co/800x600?text=General
-https://placehold.co/800x600?text=Pediatric
-https://placehold.co/800x600?text=Whitening
-```
-
-ヒーローは `css/style.css` の `.hero` を次のように変更します。
-
-```css
-url("https://placehold.co/1920x1080?text=Hero") center / cover no-repeat,
-```
+- 現在、カード画像は仮画像（placehold.co）を指定しています。実画像を置いたら `index.html` の `src` を変更してください。
 
 ## 仕様メモ
 
 - ブレイクポイント（モバイルファースト）：SP 〜767px / タブレット 768〜1024px / PC 1025px〜
 - テーマカラーと余白は `css/style.css` 冒頭の `:root` の CSS 変数で管理しています。
-- 命名規則は BEM です。共通パーツは `.section-title` と `.button`（`--primary` / `--white`）。
-- SP のハンバーガーアイコンは見た目だけで、押しても動きません（JS なしのため）。
-- アニメーションは `transition` だけです。`prefers-reduced-motion` が有効な環境では無効になります。
+- 命名規則は BEM です。共通パーツは `.section-title` と `.button`（`--primary` / `--white` / `--outline`）。
+- 状態を表すクラスは `is-` で始めます（`is-open` / `is-visible` / `is-scrolled` / `is-error`）。見た目は CSS に書き、JS はクラスの付け外しだけを担当します。
 - 電話番号・メールアドレス・住所はすべてダミーです。

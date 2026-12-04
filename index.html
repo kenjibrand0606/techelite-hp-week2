@@ -16,18 +16,19 @@
   <header class="header">
     <div class="header__inner">
       <a class="header__logo" href="#">ダミー歯科クリニック</a>
-      <nav class="header__nav" aria-label="メインナビゲーション">
+      <nav class="header__nav" id="global-nav" aria-label="メインナビゲーション">
         <ul class="header__list">
           <li class="header__item"><a class="header__link" href="#services">診療内容</a></li>
           <li class="header__item"><a class="header__link" href="#about">クリニック概要</a></li>
+          <li class="header__item"><a class="header__link" href="#faq">よくある質問</a></li>
           <li class="header__item"><a class="header__link" href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
-      <span class="header__hamburger" aria-hidden="true">
+      <button class="header__hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
         <span class="header__hamburger-line"></span>
         <span class="header__hamburger-line"></span>
         <span class="header__hamburger-line"></span>
-      </span>
+      </button>
     </div>
   </header>
 
@@ -45,7 +46,7 @@
     </section>
 
     <section class="services" id="services">
-      <div class="services__inner">
+      <div class="services__inner fade-in">
         <h2 class="section-title">
           <span class="section-title__en">Services</span>
           診療内容
@@ -77,7 +78,7 @@
     </section>
 
     <section class="about" id="about">
-      <div class="about__inner">
+      <div class="about__inner fade-in">
         <h2 class="section-title">
           <span class="section-title__en">About</span>
           クリニック概要
@@ -119,13 +120,85 @@
       </div>
     </section>
 
+    <section class="faq" id="faq">
+      <div class="faq__inner fade-in">
+        <h2 class="section-title">
+          <span class="section-title__en">FAQ</span>
+          よくある質問
+        </h2>
+        <div class="faq__list">
+
+          <div class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" id="faq-question-1" aria-expanded="false" aria-controls="faq-answer-1">
+                <span class="faq__label" aria-hidden="true">Q</span>
+                <span class="faq__question-text">予約なしでも診てもらえますか？</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+              <div class="faq__answer-inner">
+                <p class="faq__answer-text">急な痛みなどの場合は、ご予約がなくても対応いたします。ただし、ご予約の方を優先してご案内するため、お待ちいただくことがあります。来院前にお電話いただけるとスムーズです。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                <span class="faq__label" aria-hidden="true">Q</span>
+                <span class="faq__question-text">子どもが歯医者を怖がるのですが、大丈夫でしょうか？</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+              <div class="faq__answer-inner">
+                <p class="faq__answer-text">はい、ご安心ください。最初は診察台に座ったり器具に触れたりして、歯医者に慣れるところから始めます。お子さまのペースに合わせて、無理に治療を進めることはありません。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                <span class="faq__label" aria-hidden="true">Q</span>
+                <span class="faq__question-text">ホワイトニングの白さはどのくらい続きますか？</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+              <div class="faq__answer-inner">
+                <p class="faq__answer-text">食生活などにより個人差があります。定期的なメンテナンスを続けることで、白さを保ちやすくなります。詳しくはカウンセリングでご説明します。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq__item">
+            <h3 class="faq__heading">
+              <button class="faq__question" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                <span class="faq__label" aria-hidden="true">Q</span>
+                <span class="faq__question-text">駐車場はありますか？</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq__answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+              <div class="faq__answer-inner">
+                <p class="faq__answer-text">専用の駐車場はございません。お車でお越しの際は、近隣のコインパーキングをご利用ください。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
-      <div class="contact__inner">
+      <div class="contact__inner fade-in">
         <h2 class="section-title section-title--light">
           <span class="section-title__en">Contact</span>
           お問い合わせ
         </h2>
-        <p class="contact__lead">ご予約・ご相談は、お電話またはメールでお気軽にどうぞ。</p>
+        <p class="contact__lead">ご予約・ご相談は、お電話またはフォームからお気軽にどうぞ。</p>
         <ul class="contact__methods">
           <li class="contact__method">
             <span class="contact__label">お電話</span>
@@ -138,7 +211,69 @@
             <span class="contact__note">24時間受付・翌診療日にご返信</span>
           </li>
         </ul>
-        <a class="button button--white contact__button" href="#">お問い合わせはこちら</a>
+
+        <div class="contact__panel" id="contact-panel">
+
+          <!-- STEP 1：入力 -->
+          <form class="form" id="contact-form" novalidate>
+            <p class="form__lead"><span class="form__required">必須</span> は入力必須の項目です。</p>
+
+            <div class="form__field">
+              <label class="form__label" for="contact-name">お名前<span class="form__required">必須</span></label>
+              <input class="form__input" type="text" id="contact-name" name="name" autocomplete="name" placeholder="例：山田 花子" aria-describedby="contact-name-error">
+              <p class="form__error" id="contact-name-error"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="contact-email">メールアドレス<span class="form__required">必須</span></label>
+              <input class="form__input" type="email" id="contact-email" name="email" autocomplete="email" placeholder="例：hanako@example.com" aria-describedby="contact-email-error">
+              <p class="form__error" id="contact-email-error"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="contact-message">お問い合わせ内容<span class="form__required">必須</span></label>
+              <textarea class="form__input form__input--textarea" id="contact-message" name="message" rows="6" placeholder="ご予約希望日やご相談内容をご記入ください" aria-describedby="contact-message-error"></textarea>
+              <p class="form__error" id="contact-message-error"></p>
+            </div>
+
+            <div class="form__actions">
+              <button class="button button--primary form__button" type="submit">入力内容を確認する</button>
+            </div>
+          </form>
+
+          <!-- STEP 2：確認 -->
+          <div class="confirm" id="contact-confirm" hidden>
+            <p class="confirm__lead" id="contact-confirm-lead" tabindex="-1">入力内容に問題ありません。以下の内容で送信してよろしいですか？</p>
+            <dl class="confirm__list">
+              <div class="confirm__row">
+                <dt class="confirm__term">お名前</dt>
+                <dd class="confirm__desc" id="confirm-name"></dd>
+              </div>
+              <div class="confirm__row">
+                <dt class="confirm__term">メールアドレス</dt>
+                <dd class="confirm__desc" id="confirm-email"></dd>
+              </div>
+              <div class="confirm__row">
+                <dt class="confirm__term">お問い合わせ内容</dt>
+                <dd class="confirm__desc confirm__desc--multiline" id="confirm-message"></dd>
+              </div>
+            </dl>
+            <div class="form__actions">
+              <button class="button button--outline form__button" type="button" id="confirm-back">修正する</button>
+              <button class="button button--primary form__button" type="button" id="confirm-send">送信する</button>
+            </div>
+          </div>
+
+          <!-- STEP 3：完了 -->
+          <div class="complete" id="contact-complete" hidden>
+            <p class="complete__title" id="contact-complete-title" tabindex="-1">送信内容に問題ありません</p>
+            <p class="complete__text">お問い合わせありがとうございます。<br>※ 現在はデモのため、実際には送信されません（送信処理は Week 8 で実装予定）。</p>
+            <div class="form__actions">
+              <button class="button button--outline form__button" type="button" id="complete-reset">フォームに戻る</button>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -151,5 +286,8 @@
     </div>
   </footer>
 
+  <button class="back-to-top" type="button" aria-label="ページの先頭へ戻る"></button>
+
+  <script src="js/main.js"></script>
 </body>
 </html>

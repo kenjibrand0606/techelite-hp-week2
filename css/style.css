@@ -98,8 +98,26 @@ a {
   text-decoration: none;
 }
 
+/* フォーカス移動などでブラウザが自動スクロールしたとき、固定ヘッダーの下に隠れないようにする */
+html {
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+}
+
 section {
   scroll-margin-top: var(--header-height);
+}
+
+/* button / input / textarea はブラウザ標準のフォントになるので、本文と揃える */
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* hidden 属性を付けた要素は、CSS の display 指定より優先して必ず隠す */
+[hidden] {
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -175,6 +193,22 @@ section {
   border-color: var(--color-white);
 }
 
+/* 白背景の上で使う枠線ボタン（フォームの「修正する」など） */
+.button--outline {
+  color: var(--color-primary-dark);
+  background-color: var(--color-white);
+  border-color: var(--color-primary-dark);
+}
+
+.button--outline:hover,
+.button--outline:focus-visible {
+  background-color: var(--color-primary-light);
+}
+
+button.button {
+  cursor: pointer;
+}
+
 /* ==========================================================================
    Header
    ========================================================================== */
@@ -185,8 +219,14 @@ section {
   z-index: 100;
   width: 100%;
   height: var(--header-height);
-  background-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 2px 10px rgba(26, 117, 160, 0.1);
+  background-color: rgba(255, 255, 255, 0.85);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+/* スクロールしたら JS で .is-scrolled を付ける → 背景を不透明にして影を付ける */
+.header.is-scrolled {
+  background-color: var(--color-white);
+  box-shadow: 0 2px 12px rgba(26, 117, 160, 0.15);
 }
 
 .header__inner {
@@ -206,16 +246,39 @@ section {
   white-space: nowrap;
 }
 
+/* SP：ヘッダーの下に出るドロップダウンメニュー（初期状態は非表示） */
 .header__nav {
-  display: none;
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  background-color: var(--color-white);
+  box-shadow: 0 8px 16px rgba(26, 117, 160, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition);
+}
+
+/* ハンバーガーをクリックしたら JS で .is-open を付ける → 表示 */
+.header__nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .header__list {
   display: flex;
-  gap: var(--space-lg);
+  flex-direction: column;
+}
+
+.header__item {
+  border-top: 1px solid var(--color-border);
 }
 
 .header__link {
+  display: block;
+  padding: var(--space-sm) var(--gutter);
   font-weight: 500;
   transition: color var(--transition);
 }
@@ -225,13 +288,18 @@ section {
   color: var(--color-primary-dark);
 }
 
-/* 見た目だけのハンバーガーアイコン（SPのみ表示） */
+/* ハンバーガーボタン（SPのみ表示）。タップしやすいよう 44px 四方にする */
 .header__hamburger {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 28px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 12px 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
 }
 
 .header__hamburger-line {
@@ -240,6 +308,20 @@ section {
   height: 2px;
   border-radius: 1px;
   background-color: var(--color-primary-dark);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* 開いているときは 3 本線を「×」に変える */
+.header__hamburger.is-open .header__hamburger-line:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.header__hamburger.is-open .header__hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.header__hamburger.is-open .header__hamburger-line:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 @media (min-width: 768px) {
@@ -247,12 +329,39 @@ section {
     font-size: 1.25rem;
   }
 
+  /* タブレット・PC：従来どおり横並びのナビ */
   .header__nav {
-    display: block;
+    position: static;
+    width: auto;
+    background-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .header__list {
+    flex-direction: row;
+    gap: var(--space-md);
+  }
+
+  .header__item {
+    border-top: none;
+  }
+
+  .header__link {
+    padding: 0;
   }
 
   .header__hamburger {
     display: none;
+  }
+}
+
+@media (min-width: 1025px) {
+  .header__list {
+    gap: var(--space-lg);
   }
 }
 
@@ -264,9 +373,9 @@ section {
   align-items: center;
   min-height: 480px;
   /* 画像が無い場合も淡い水色の背景で成立するようにする */
+  /* 変更後（url の行を削除） */
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.2) 100%),
-    url("../img/hero.jpg") center / cover no-repeat,
     var(--color-primary-light);
 }
 
@@ -552,6 +661,356 @@ section {
 }
 
 /* ==========================================================================
+   FAQ（アコーディオン）
+   ========================================================================== */
+.faq {
+  padding: var(--section-padding) 0;
+}
+
+.faq__inner {
+  max-width: calc(880px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.faq__list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.faq__item {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow);
+}
+
+.faq__heading {
+  font-size: 1rem;
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  background: none;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.faq__question:hover,
+.faq__question:focus-visible {
+  background-color: var(--color-primary-light);
+}
+
+.faq__label {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: var(--color-primary-dark);
+}
+
+.faq__question-text {
+  flex-grow: 1;
+}
+
+/* 「＋」アイコン：横棒（::before）と縦棒（::after）を重ねて作る */
+.faq__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background-color: var(--color-primary-dark);
+  transition: transform var(--transition);
+}
+
+.faq__icon::after {
+  transform: rotate(90deg);
+}
+
+/* 開いているとき：縦棒を寝かせて「−」にする */
+.faq__item.is-open .faq__icon::after {
+  transform: rotate(0deg);
+}
+
+/* 回答：grid の行の高さを 0fr ⇔ 1fr で切り替えて、高さをなめらかに変える */
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--transition), visibility var(--transition);
+}
+
+.faq__item.is-open .faq__answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq__answer-inner {
+  overflow: hidden;
+}
+
+.faq__answer-text {
+  padding: 0 var(--space-md) var(--space-md) calc(var(--space-md) + 1.25rem + var(--space-sm));
+  color: var(--color-text-sub);
+}
+
+/* ==========================================================================
+   Contact：フォーム・確認・完了
+   ========================================================================== */
+.contact__panel {
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  text-align: left;
+  box-shadow: var(--shadow-hover);
+}
+
+@media (min-width: 768px) {
+  .contact__panel {
+    padding: var(--space-lg);
+  }
+}
+
+.form__lead {
+  margin-bottom: var(--space-md);
+  font-size: 0.875rem;
+  color: var(--color-text-sub);
+}
+
+.form__field {
+  margin-bottom: var(--space-md);
+}
+
+.form__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  font-weight: 700;
+}
+
+.form__required {
+  display: inline-block;
+  padding: 0 var(--space-xs);
+  border-radius: 4px;
+  background-color: #c62828;
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.form__lead .form__required {
+  margin-right: 4px;
+}
+
+.form__input {
+  display: block;
+  width: 100%;
+  padding: 12px var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form__input:focus {
+  border-color: var(--color-primary-dark);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(58, 169, 214, 0.25);
+}
+
+.form__input--textarea {
+  resize: vertical;
+}
+
+/* エラー時：JS で .is-error を付ける → 赤枠 */
+.form__input.is-error {
+  border-color: #c62828;
+  background-color: #fff5f5;
+}
+
+.form__input.is-error:focus {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.2);
+}
+
+/* エラーメッセージ（空のときは高さ 0 なので何も表示されない） */
+.form__error {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #c62828;
+}
+
+.form__error:empty {
+  margin-top: 0;
+}
+
+.form__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .form__actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.form__button {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* 確認画面 */
+.confirm__lead,
+.complete__title {
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.confirm__lead:focus,
+.complete__title:focus {
+  outline: none;
+}
+
+.confirm__row {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.confirm__term {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text-sub);
+}
+
+.confirm__desc {
+  word-break: break-all;
+}
+
+/* 改行をそのまま表示する */
+.confirm__desc--multiline {
+  white-space: pre-wrap;
+}
+
+@media (min-width: 768px) {
+  .confirm__row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: var(--space-md);
+  }
+}
+
+/* 完了画面 */
+.complete {
+  text-align: center;
+}
+
+.complete__title {
+  font-size: 1.25rem;
+}
+
+.complete__text {
+  color: var(--color-text-sub);
+}
+
+/* ==========================================================================
+   トップへ戻るボタン
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition), background-color var(--transition);
+}
+
+/* 上向きの矢印（枠線 2 辺を 45 度回転して作る） */
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -3px 0 0 -6px;
+  border-top: 2px solid var(--color-white);
+  border-left: 2px solid var(--color-white);
+  transform: rotate(45deg);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background-color: var(--color-primary-darker);
+}
+
+/* 一定量スクロールしたら JS で .is-visible を付ける → 表示 */
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .back-to-top {
+    right: var(--space-md);
+    bottom: var(--space-md);
+  }
+}
+
+/* ==========================================================================
+   スクロールでフェードイン
+   ========================================================================== */
+/* JS が動いたときだけ（<html> に .is-js が付いたときだけ）隠す。
+   JS が読み込めなくても、内容が見えなくならないようにするため */
+.is-js .fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.is-js .fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
    Reduced motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
@@ -562,6 +1021,10 @@ section {
   }
 
   .card:hover {
+    transform: none;
+  }
+
+  .is-js .fade-in {
     transform: none;
   }
 }
